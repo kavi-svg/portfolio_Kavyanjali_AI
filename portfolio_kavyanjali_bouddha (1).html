@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavyanjali Bouddha — AI & Software Engineering Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle grid background for academic-tech aesthetic */
+    .bg-grid-slate {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-grid-slate {
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200 bg-grid-slate">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          KB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">Kavyanjali Bouddha</span>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">B.Tech AI • Portfolio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#work" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Work &amp; Links</a>
+        <a href="#flagship" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Flagship Architecture</a>
+        <a href="#education" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Education &amp; Stack</a>
+        <a href="#directory" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">All Links Directory</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <button type="button" onclick="copyEmail()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium shadow-sm transition-colors">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copy Email</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20 space-y-20">
+
+    <!-- Hero Section -->
+    <section class="relative">
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>B.Tech in Artificial Intelligence • Gautam Buddha University</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+              Kavyanjali Bouddha
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              <span class="font-semibold text-slate-800 dark:text-slate-100">AI &amp; Agentic Systems Research Enthusiast</span> building modular Retrieval-Augmented Generation (RAG) engines, automated developer tools, and end-to-end data analytics workflows.
+            </p>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition-all cursor-pointer">
+                <i class="fa-solid fa-envelope"></i>
+                <span>singhkavyanjali89@gmail.com</span>
+                <i class="fa-regular fa-copy text-xs opacity-75 ml-0.5"></i>
+              </button>
+
+              <a href="https://github.com/kavi-svg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-sm transition-all">
+                <i class="fa-brands fa-github text-base"></i>
+                <span>GitHub (kavi-svg)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-400"></i>
+              </a>
+
+              <a href="https://www.geeksforgeeks.org/profile/singhkavyl7lf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-sm transition-all">
+                <i class="fa-solid fa-code text-emerald-600 dark:text-emerald-400"></i>
+                <span>GeeksforGeeks</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-400"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Academic & Snapshot Card -->
+          <div class="lg:w-80 shrink-0 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Academic Snapshot</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-semibold">CGPA: 7.03 / 10</span>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">University</div>
+                <div class="font-semibold text-slate-800 dark:text-slate-100">Gautam Buddha University</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Degree Program</div>
+                <div class="font-semibold text-slate-800 dark:text-slate-100">B.Tech — Artificial Intelligence</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Research Focus</div>
+                <div class="font-medium text-slate-700 dark:text-slate-300">Agentic RAG, Vector Search, LLM Evaluation &amp; Data Pipelines</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Spotlight: AgentRAG Insight -->
+    <section id="flagship" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Flagship AI &amp; Agentic Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">AgentRAG Insight</h2>
+        </div>
+        <a href="https://github.com/kavi-svg/agentrag-insight" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
+          <span>github.com/kavi-svg/agentrag-insight</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-semibold">Featured Project</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Python • Django</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">RAG &amp; Agents</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Docker • CI</span>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              A modular Retrieval-Augmented Generation (RAG) and agentic orchestration platform engineered with clean separation between document preprocessing, embedding generation, vector retrieval, tool execution, and automated golden-dataset benchmarking.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">insight/core/ Engine</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Decoupled modules for <code>agents.py</code>, <code>tools.py</code>, <code>embeddings.py</code>, <code>vectorstore.py</code>, <code>llm.py</code>, <code>ingestion.py</code>, and <code>text.py</code>.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Evaluation &amp; CLI Commands</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Reproducible pipelines via <code>ingest_docs.py</code>, <code>ask.py</code>, and <code>evaluate.py</code> tested against <code>data/eval/golden.json</code> &amp; <code>test_core.py</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-3">
+              <button type="button" onclick="openProjectModal('agentrag')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition-colors cursor-pointer">
+                <i class="fa-solid fa-diagram-project"></i>
+                <span>Inspect Full Architecture</span>
+              </button>
+              <a href="https://github.com/kavi-svg/agentrag-insight" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium transition-colors">
+                <i class="fa-brands fa-github"></i>
+                <span>Open Repository</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Code Architecture Tree Preview -->
+          <div class="lg:col-span-5 bg-slate-950 text-slate-200 rounded-2xl p-4 sm:p-5 font-mono text-xs border border-slate-800 overflow-x-auto">
+            <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2.5 mb-3">
+              <span>agentrag-insight/</span>
+              <span class="text-[11px] text-emerald-400">CI &amp; Docker Ready</span>
+            </div>
+            <pre class="leading-relaxed text-slate-300"><code>├── insight/
+│   ├── core/
+│   │   ├── <span class="text-blue-400">agents.py</span>       <span class="text-slate-500"># Agentic control loop</span>
+│   │   ├── <span class="text-blue-400">tools.py</span>        <span class="text-slate-500"># Tool calling registry</span>
+│   │   ├── <span class="text-emerald-400">embeddings.py</span>   <span class="text-slate-500"># Dense vector encoding</span>
+│   │   ├── <span class="text-emerald-400">vectorstore.py</span>  <span class="text-slate-500"># Similarity retrieval</span>
+│   │   ├── <span class="text-purple-400">llm.py</span>          <span class="text-slate-500"># Model abstraction</span>
+│   │   └── <span class="text-amber-400">ingestion.py</span>    <span class="text-slate-500"># Chunking &amp; indexing</span>
+│   ├── management/commands/
+│   │   ├── ingest_docs.py
+│   │   ├── ask.py
+│   │   └── evaluate.py
+│   └── tests/test_core.py
+├── data/eval/<span class="text-amber-300">golden.json</span>
+├── Dockerfile
+└── .github/workflows/ci.yml</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work & All Links Showcase -->
+    <section id="work" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Selected Work, Repositories &amp; Credentials</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Projects, Analytics &amp; Coding Profiles</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any card's <span class="font-medium text-slate-800 dark:text-slate-200">View Details</span> button to explore architecture notes, or open the live link directly.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="filter-bar" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-blue-600 text-white shadow-sm transition-all cursor-pointer">
+            All (8)
+          </button>
+          <button type="button" data-filter="ai" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all cursor-pointer">
+            AI &amp; Agents
+          </button>
+          <button type="button" data-filter="swe" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all cursor-pointer">
+            Software Engineering
+          </button>
+          <button type="button" data-filter="data" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all cursor-pointer">
+            Data &amp; Analytics
+          </button>
+          <button type="button" data-filter="coding" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all cursor-pointer">
+            Coding &amp; Learning
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cards injected dynamically by JS for clean data synchronization with the modal -->
+      </div>
+    </section>
+
+    <!-- Education & Core Technical Stack Strip -->
+    <section id="education" class="scroll-mt-24">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Education Column -->
+          <div class="lg:col-span-5 space-y-4 lg:border-r lg:border-slate-200 dark:lg:border-slate-800 lg:pr-8">
+            <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Education</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Academic Background</h3>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-slate-900 dark:text-white text-base">B.Tech in Artificial Intelligence</h4>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-mono text-xs font-semibold">CGPA: 7.03 / 10</span>
+              </div>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Gautam Buddha University</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Greater Noida, Uttar Pradesh, India</p>
+              <div class="pt-2 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">Data Structures &amp; Algorithms</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">Machine Learning</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">Linear Algebra &amp; Statistics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Stack Column -->
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Technical Competencies</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Core Stack &amp; Research Tooling</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">AI, LLMs &amp; Agentic Systems</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 text-xs font-medium">LLMs &amp; RAG</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 text-xs font-medium">Agentic Workflows</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 text-xs font-medium">Vector Search</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 text-xs font-medium">PyTorch</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Languages &amp; Frameworks</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">Python</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">Django</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">SQL</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">DSA</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Data &amp; Analytics</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 text-xs font-medium">Pandas</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 text-xs font-medium">NumPy</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 text-xs font-medium">Microsoft Fabric</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Engineering &amp; DevOps</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">Git &amp; GitHub Actions</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">Docker</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium">Unit Testing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links Directory Table -->
+    <section id="directory" class="scroll-mt-24 space-y-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">Complete Reference</span>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">All Links &amp; Artifacts Index</h2>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-5">Resource / Project</th>
+                <th class="py-3.5 px-5">Category</th>
+                <th class="py-3.5 px-5">Direct URL</th>
+                <th class="py-3.5 px-5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-mono font-bold text-xs">KB</div>
+            <span class="font-bold text-slate-900 dark:text-white">Kavyanjali Bouddha</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            B.Tech in Artificial Intelligence • Gautam Buddha University (CGPA: 7.03 / 10).<br />
+            Focused on Agentic AI, Retrieval-Augmented Generation, and Data Engineering.
+          </p>
+          <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-2 text-xs font-mono text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+            <i class="fa-regular fa-envelope"></i>
+            <span>singhkavyanjali89@gmail.com</span>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-white">GitHub Repositories</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <li><a href="https://github.com/kavi-svg" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">GitHub Profile (github.com/kavi-svg)</a></li>
+            <li><a href="https://github.com/kavi-svg/agentrag-insight" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">agentrag-insight (Agentic RAG Platform)</a></li>
+            <li><a href="https://github.com/kavi-svg/pr_review" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">pr_review (Automated PR Analysis)</a></li>
+            <li><a href="https://github.com/kavi-svg/Nassau_Project" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">Nassau_Project (Software Engineering)</a></li>
+            <li><a href="https://github.com/kavi-svg/HRMS-PAYROLL-_-Artifact-" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">HRMS-PAYROLL-_-Artifact- (Enterprise System)</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-900 dark:text-white">Learning &amp; Coding Profiles</h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <li><a href="https://learn.microsoft.com/en-in/training/modules/introduction-end-analytics-use-microsoft-fabric/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">Microsoft Learn: End-to-End Analytics in Fabric</a></li>
+            <li><a href="https://learn.microsoft.com/en-in/training/modules/use-fabric-activator/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">Microsoft Learn: Use Fabric Activator</a></li>
+            <li><a href="https://www.geeksforgeeks.org/profile/singhkavyl7lf" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400">GeeksforGeeks Profile (singhkavyl7lf)</a></li>
+            <li><a href="mailto:singhkavyanjali89@gmail.com" class="hover:text-blue-600 dark:hover:text-blue-400">Direct Email: singhkavyanjali89@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span>© 2026 Kavyanjali Bouddha. Built for AI Research &amp; Software Engineering Opportunities.</span>
+        <span class="font-mono">Greater Noida, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Details Drawer / Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6 relative animate-fadeIn">
+      <!-- Close Button -->
+      <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="space-y-2 pr-10">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-badge" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-semibold">Category</span>
+          <span id="modal-type" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-xs">Type</span>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white">Project Title</h3>
+        <p id="modal-subtitle" class="text-sm text-slate-500 dark:text-slate-400 font-mono break-all"></p>
+      </div>
+
+      <!-- Modal Description -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Overview</h4>
+        <p id="modal-description" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <!-- Architecture & Key Highlights -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Architecture &amp; Key Highlights</h4>
+        <ul id="modal-highlights" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Tech Stack Tags -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Technologies &amp; Concepts</h4>
+        <div id="modal-tags" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer CTA -->
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors cursor-pointer">
+          Close Window
+        </button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition-colors">
+          <span id="modal-link-text">Visit Live Link</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Interactive Scripts -->
+  <script>
+    // Complete dataset of Kavyanjali Bouddha's projects, modules, and profiles
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'agentrag',
+        title: 'AgentRAG Insight',
+        category: 'ai',
+        categoryLabel: 'AI & Agents',
+        typeLabel: 'Flagship Repository',
+        featured: true,
+        icon: 'fa-solid fa-brain',
+        iconBg: 'bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400',
+        url: 'https://github.com/kavi-svg/agentrag-insight',
+        shortUrl: 'github.com/kavi-svg/agentrag-insight',
+        summary: 'Modular Retrieval-Augmented Generation (RAG) and agentic workflow engine built with Django, custom vector search, tool execution, and automated golden-dataset evaluation.',
+        highlights: [
+          'Modular core engine inside insight/core/ separating agents.py, tools.py, embeddings.py, vectorstore.py, llm.py, ingestion.py, and text.py.',
+          'End-to-end CLI management commands (ingest_docs.py, ask.py, evaluate.py) paired with a Django web interface and persistent database models.',
+          'Structured evaluation benchmark (data/eval/golden.json) and automated unit tests (test_core.py) covering RAG, vector search, agentic workflows, and transformers.',
+          'Production-ready deployment setup with Dockerfile and automated GitHub Actions CI (.github/workflows/ci.yml).'
+        ],
+        tags: ['Python', 'Django', 'RAG', 'Agentic Workflows', 'Vector Search', 'Embeddings', 'Evaluation (golden.json)', 'Docker', 'GitHub Actions CI'],
+        ctaText: 'View GitHub Repository'
+      },
+      {
+        id: 'pr_review',
+        title: 'PR Review Automation',
+        category: 'swe',
+        categoryLabel: 'Software Engineering',
+        typeLabel: 'Developer Tooling',
+        featured: false,
+        icon: 'fa-solid fa-code-pull-request',
+        iconBg: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400',
+        url: 'https://github.com/kavi-svg/pr_review',
+        shortUrl: 'github.com/kavi-svg/pr_review',
+        summary: 'Automated pull request inspection and code review workflow utility designed to streamline developer feedback, catch regressions, and enforce code quality standards.',
+        highlights: [
+          'Automates structured inspection of pull request diffs and repository changes to accelerate engineering review cycles.',
+          'Designed to surface actionable feedback, improve maintainability, and reduce manual review overhead across collaborative Git workflows.',
+          'Demonstrates practical software engineering automation aligned with AI-for-Software-Engineering research themes.'
+        ],
+        tags: ['Python', 'Git Workflows', 'Code Review Automation', 'Software Quality', 'Developer Productivity'],
+        ctaText: 'View GitHub Repository'
+      },
+      {
+        id: 'nassau',
+        title: 'Nassau Project',
+        category: 'swe',
+        categoryLabel: 'Software Engineering',
+        typeLabel: 'Application Repository',
+        featured: false,
+        icon: 'fa-solid fa-layer-group',
+        iconBg: 'bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400',
+        url: 'https://github.com/kavi-svg/Nassau_Project',
+        shortUrl: 'github.com/kavi-svg/Nassau_Project',
+        summary: 'Full-stack software engineering repository showcasing modular application design, structured problem solving, and clean code architecture.',
+        highlights: [
+          'Organized with clear separation of concerns, modular components, and maintainable repository structure.',
+          'Applies structured data handling, version control discipline, and end-to-end feature implementation.',
+          'Reflects solid full-stack and algorithmic software development fundamentals.'
+        ],
+        tags: ['Software Architecture', 'Modular Design', 'Git', 'Full-Stack Development', 'Problem Solving'],
+        ctaText: 'View GitHub Repository'
+      },
+      {
+        id: 'hrms',
+        title: 'HRMS & Payroll Artifact',
+        category: 'swe',
+        categoryLabel: 'Software Engineering',
+        typeLabel: 'Enterprise System',
+        featured: false,
+        icon: 'fa-solid fa-building-user',
+        iconBg: 'bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400',
+        url: 'https://github.com/kavi-svg/HRMS-PAYROLL-_-Artifact-',
+        shortUrl: 'github.com/kavi-svg/HRMS-PAYROLL-_-Artifact-',
+        summary: 'Human Resource Management and Payroll system artifact covering employee records, structured workflow modeling, and enterprise data management.',
+        highlights: [
+          'Models core enterprise HR and payroll operations including employee lifecycle records, compensation logic, and administrative workflows.',
+          'Emphasizes relational data integrity, structured business rule processing, and clean user-facing artifact organization.',
+          'Demonstrates ability to translate complex organizational workflows into reliable software systems.'
+        ],
+        tags: ['Enterprise Systems', 'Relational Data Modeling', 'HRMS & Payroll', 'Workflow Logic', 'Full-Stack'],
+        ctaText: 'View GitHub Repository'
+      },
+      {
+        id: 'fabric_analytics',
+        title: 'Microsoft Fabric: End-to-End Analytics',
+        category: 'data',
+        categoryLabel: 'Data & Analytics',
+        typeLabel: 'Microsoft Learn Module',
+        featured: false,
+        icon: 'fa-solid fa-chart-line',
+        iconBg: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400',
+        url: 'https://learn.microsoft.com/en-in/training/modules/introduction-end-analytics-use-microsoft-fabric/',
+        shortUrl: 'learn.microsoft.com/.../introduction-end-analytics-use-microsoft-fabric',
+        summary: 'Completed Microsoft Learn training on unified data analytics, lakehouse architecture, and end-to-end data engineering pipelines using Microsoft Fabric.',
+        highlights: [
+          'Explored unified lakehouse architecture integrating data ingestion, transformation, warehousing, and business intelligence.',
+          'Practiced designing end-to-end analytical workflows that bridge raw enterprise data with downstream AI and reporting workloads.',
+          'Strengthens foundation in modern cloud data platforms and data-AI integration.'
+        ],
+        tags: ['Microsoft Fabric', 'Lakehouse Architecture', 'Data Pipelines', 'Data Engineering', 'Analytics'],
+        ctaText: 'Open Microsoft Learn Module'
+      },
+      {
+        id: 'fabric_activator',
+        title: 'Microsoft Fabric Activator',
+        category: 'data',
+        categoryLabel: 'Data & Analytics',
+        typeLabel: 'Microsoft Learn Module',
+        featured: false,
+        icon: 'fa-solid fa-bolt',
+        iconBg: 'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400',
+        url: 'https://learn.microsoft.com/en-in/training/modules/use-fabric-activator/',
+        shortUrl: 'learn.microsoft.com/.../use-fabric-activator',
+        summary: 'Completed Microsoft Learn training on real-time event detection, automated alerting, and data-driven action triggers with Fabric Activator.',
+        highlights: [
+          'Configured automated condition monitoring across streaming data sources to trigger timely alerts and downstream workflows.',
+          'Demonstrates understanding of event-driven architectures and real-time operational intelligence.',
+          'Complements agentic AI systems by connecting live data signals to automated actions.'
+        ],
+        tags: ['Microsoft Fabric Activator', 'Event-Driven Systems', 'Real-Time Analytics', 'Automated Triggers'],
+        ctaText: 'Open Microsoft Learn Module'
+      },
+      {
+        id: 'gfg',
+        title: 'GeeksforGeeks Problem Solving Profile',
+        category: 'coding',
+        categoryLabel: 'Coding & Learning',
+        typeLabel: 'DSA & Algorithms',
+        featured: false,
+        icon: 'fa-solid fa-terminal',
+        iconBg: 'bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400',
+        url: 'https://www.geeksforgeeks.org/profile/singhkavyl7lf',
+        shortUrl: 'geeksforgeeks.org/profile/singhkavyl7lf',
+        summary: 'Active competitive programming and Data Structures & Algorithms practice profile demonstrating consistent problem-solving across core computer science topics.',
+        highlights: [
+          'Consistent algorithmic practice across arrays, strings, trees, graphs, recursion, and dynamic programming.',
+          'Focuses on time and space complexity optimization, clean edge-case handling, and strong foundational CS skills.',
+          'Directly supports technical coding assessments and algorithmic research engineering.'
+        ],
+        tags: ['Data Structures', 'Algorithms', 'Complexity Analysis', 'Problem Solving', 'Python / C++'],
+        ctaText: 'View GeeksforGeeks Profile'
+      },
+      {
+        id: 'github_hub',
+        title: 'GitHub Open-Source & Repositories Hub',
+        category: 'swe',
+        categoryLabel: 'Software Engineering',
+        typeLabel: 'Developer Profile',
+        featured: false,
+        icon: 'fa-brands fa-github',
+        iconBg: 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200',
+        url: 'https://github.com/kavi-svg',
+        shortUrl: 'github.com/kavi-svg',
+        summary: 'Central code portfolio hosting AI/RAG experiments, software engineering projects, developer utilities, and CI/CD workflows.',
+        highlights: [
+          'Houses all public repositories including agentrag-insight, pr_review, Nassau_Project, and HRMS-PAYROLL-_-Artifact-.',
+          'Demonstrates version control hygiene, modular project organization, documentation, and continuous integration practices.',
+          'Serves as a live, verifiable record of ongoing engineering and AI research builds.'
+        ],
+        tags: ['Git', 'GitHub', 'Open Source', 'CI/CD', 'Portfolio Hub'],
+        ctaText: 'Explore GitHub Profile'
+      }
+    ];
+
+    // Render Project Cards
+    function renderCards(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all'
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="group bg-white dark:bg-slate-900 border ${item.featured ? 'border-blue-300/90 dark:border-blue-800/80 ring-1 ring-blue-500/10' : 'border-slate-200 dark:border-slate-800'} rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-700 transition-all duration-200">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl ${item.iconBg} flex items-center justify-center text-lg shrink-0">
+                  <i class="${item.icon}"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-blue-600 dark:text-blue-400">${item.categoryLabel}</span>
+                    ${item.featured ? '<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-semibold">Featured</span>' : ''}
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mt-0.5">
+                    ${item.title}
+                  </h3>
+                </div>
+              </div>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title}" class="p-2 rounded-xl text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+              </a>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${item.summary}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${item.tags.slice(0, 4).map(tag => `
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                  ${tag}
+                </span>
+              `).join('')}
+              ${item.tags.length > 4 ? `<span class="px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-mono text-[11px]">+${item.tags.length - 4}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+            <button type="button" onclick="openProjectModal('${item.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>View Details</span>
+            </button>
+
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 truncate max-w-[180px] sm:max-w-[220px]">
+              <span class="truncate">${item.shortUrl}</span>
+              <i class="fa-solid fa-arrow-right text-[10px] shrink-0"></i>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Complete Directory Table
+    function renderDirectory() {
+      const tbody = document.getElementById('directory-tbody');
+      tbody.innerHTML = PORTFOLIO_ITEMS.map(item => `
+        <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors">
+          <td class="py-3.5 px-5 font-semibold text-slate-900 dark:text-white">
+            <div class="flex items-center gap-2.5">
+              <i class="${item.icon} text-blue-600 dark:text-blue-400 w-4 text-center"></i>
+              <span>${item.title}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">${item.categoryLabel}</span>
+          </td>
+          <td class="py-3.5 px-5 font-mono text-xs text-slate-500 dark:text-slate-400 max-w-xs truncate">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 underline decoration-slate-300 dark:decoration-slate-700">
+              ${item.url}
+            </a>
+          </td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <button type="button" onclick="openProjectModal('${item.id}')" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline mr-3 cursor-pointer">
+              Details
+            </button>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium hover:bg-blue-600 transition-colors">
+              <span>Open</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Filter Pills Logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-slate-900', 'dark:bg-blue-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.add('active', 'bg-slate-900', 'dark:bg-blue-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('project-modal');
+    function openProjectModal(itemId) {
+      const item = PORTFOLIO_ITEMS.find(p => p.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modal-badge').textContent = item.categoryLabel;
+      document.getElementById('modal-type').textContent = item.typeLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = item.url;
+      document.getElementById('modal-description').textContent = item.summary;
+
+      document.getElementById('modal-highlights').innerHTML = item.highlights.map(h => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-check-circle text-blue-600 dark:text-blue-400 mt-1 shrink-0 text-xs"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-tags').innerHTML = item.tags.map(t => `
+        <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs">
+          ${t}
+        </span>
+      `).join('');
+
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = item.url;
+      document.getElementById('modal-link-text').textContent = item.ctaText;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // Copy Email with Toast Confirmation (using execCommand fallback for iframe safety)
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'singhkavyanjali89@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied singhkavyanjali89@gmail.com to clipboard!');
+      } catch (err) {
+        showToast('Email: singhkavyanjali89@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Dark / Light Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcon() {
+      if (htmlEl.classList.contains('dark')) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun', 'text-amber-400');
+      } else {
+        themeIcon.classList.remove('fa-sun', 'text-amber-400');
+        themeIcon.classList.add('fa-moon');
+      }
+    }
+
+    // Respect system preference initially
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcon();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      updateThemeIcon();
+    });
+
+    // Initial render
+    renderCards('all');
+    renderDirectory();
+  </script>
+</body>
+</html>
